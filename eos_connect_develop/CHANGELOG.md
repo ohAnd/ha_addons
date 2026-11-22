@@ -1,3 +1,9 @@
+**Version 0.3.43.410** published on 2026-11-22
+
+- **No functional changes**
+  This build opens the 0.3.43 development line after the 0.3.42 release. Everything in it
+  was already part of 0.3.42.408 and is now released as 0.3.42 on the stable add-on.
+
 **Version 0.3.42.408** published on 2026-11-22
 
 - **No functional changes**
