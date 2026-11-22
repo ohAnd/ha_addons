@@ -1,3 +1,9 @@
+**Version 0.3.42.408** published on 2026-11-22
+
+- **No functional changes**
+  Documentation update only: the managed loads guide now covers the space heating profile
+  introduced in 0.3.42.407.
+
 **Version 0.3.42.407** published on 2026-11-22
 
 - **NEW FEATURE: Space heating and smarter heat-pump planning for managed loads**
