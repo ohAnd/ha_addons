@@ -1,3 +1,40 @@
+## **Version 0.3.42** published on 2026-11-22
+
+### Contributors
+
+Special thanks to all contributors for this release:
+- **@emmertsimon** for space heating managed loads, the Open-Meteo PV forecast and MQTT fixes (PRs #367, #368, #369, #370)
+- **@Zedas030** for the EVCC price forecast fix (PR #387)
+
+### NEW FEATURES & IMPROVEMENTS
+
+- **Space heating and smarter heat-pump planning for managed loads**
+  A new `space_heating` preset plans a house heated by a heat pump, with starting values
+  from what you know about the house. With the built-in optimizer (`local_evopt`), heated
+  stores can be planned by temperature, so pre-heating on cheap power or PV surplus comes
+  out of the optimization. Loads can prefer the warmer, more efficient hours, and heating
+  and hot water from one heat pump can share an `exclusive_group`. See [PR #368](https://github.com/ohAnd/EOS_connect/pull/368)
+  - New, on by default: plan stability stops managed loads flipping between near-equal plans
+    every cycle. `eos.local_evopt_plan_stability_weight: 0` switches it off
+- **Akkudoktor EOS server: support for recent EOS builds** - EOS builds from 2026-11-11
+  on describe batteries by profile and silently dropped capacity and power limits. They
+  now arrive, and settings made in EOSdash are no longer reset on every start. The
+  efficiencies then come from the battery profile. Fixes [#385](https://github.com/ohAnd/EOS_connect/issues/385)
+
+### FIXES
+
+- **Open-Meteo PV forecast** keeps its quarter-hour shape and timing; ramps were smoothed and each hour about 1.7 % low. [PR #367](https://github.com/ohAnd/EOS_connect/pull/367)
+- **MQTT no longer stops after a start** with managed loads configured. [PR #369](https://github.com/ohAnd/EOS_connect/pull/369)
+- **Charging curve no longer limits discharging**, so a nearly full battery covers load peaks again. Fixes [#355](https://github.com/ohAnd/EOS_connect/issues/355)
+- **EOS server, 15-minute slots:** planned grid charging was shown four times too large and partial charges ran at full power. Fixes [#371](https://github.com/ohAnd/EOS_connect/issues/371)
+- **History reads with a data source URL ending in "/"** work again. Fixes [#340](https://github.com/ohAnd/EOS_connect/issues/340)
+- **Built-in optimizer stays within the optimization interval** on slow hardware. `eos.local_evopt_time_limit: 0` now means 80 % of `eos.timeout` instead of no limit. Fixes [#366](https://github.com/ohAnd/EOS_connect/issues/366)
+- **Schedule table** lines up with the chart again. Fixes [#374](https://github.com/ohAnd/EOS_connect/issues/374)
+- **EVCC prices:** tomorrow is now predicted instead of copied from today. Fixes [#376](https://github.com/ohAnd/EOS_connect/issues/376)
+- **Managed loads** no longer show false fallback warnings when idle. [PR #370](https://github.com/ohAnd/EOS_connect/pull/370)
+
+---
+
 ## **Version 0.3.41.1** published on 2026-11-08
 
 Maintenance release. No changes to EOS Connect itself -- the add-on version is
