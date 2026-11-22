@@ -1,3 +1,26 @@
+**Version 0.3.42.407** published on 2026-11-22
+
+- **NEW FEATURE: Space heating and smarter heat-pump planning for managed loads**
+  A new `space_heating` preset plans a house heated by a heat pump. Its starting values
+  come from what you know about the house (living area, construction, insulation, emitter)
+  and are refined by calibration. With the built-in optimizer (`local_evopt`), heated stores
+  can be planned by temperature within a comfort band, so pre-heating on cheap power or PV
+  surplus comes out of the optimization. Loads can prefer the warmer, more efficient hours
+  (`efficiency_source`), and heating and hot water from one heat pump can share an
+  `exclusive_group` so they are never planned into the same slot.
+  See [PR #368](https://github.com/ohAnd/EOS_connect/pull/368)
+  - New: plan stability. Managed loads no longer flip between near-equal plans from one
+    cycle to the next. On by default (`eos.local_evopt_plan_stability_weight` = `0.25`,
+    `0` switches it off); `eos.local_evopt_plan_stability_scope` can include the battery
+  - Adding a managed load or changing its type now fills in that type's default values
+
+- **FIX: EVCC prices: tomorrow is predicted instead of copied from today**
+  With EVCC as the price source, the uncovered part of the horizon was an exact copy of
+  today, even with the smart price forecast enabled. It is now predicted from the
+  day-ahead market, as it already was for other price sources.
+  Fixes [#376](https://github.com/ohAnd/EOS_connect/issues/376) - See
+  [PR #387](https://github.com/ohAnd/EOS_connect/pull/387) and [PR #388](https://github.com/ohAnd/EOS_connect/pull/388)
+
 **Version 0.3.42.404** published on 2026-11-16
 
 - **FIX: Akkudoktor EOS server: battery settings reach recent EOS builds again**
