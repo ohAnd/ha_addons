@@ -1,3 +1,25 @@
+**Version 0.3.43.413** published on 2026-11-22
+
+- **FIX: Supplementary power sources now use default URLs correctly**
+  When a supplementary power source URL is left at its default value, it is now properly
+  stored and used by all readers (inverter injection, HA entities, API checks). This
+  includes the EVCC supplementary source. - See [PR #394](https://github.com/ohAnd/EOS_connect/pull/394)
+
+- **FIX: local_evopt no longer limits whole-house power to inverter rate by default**
+  An unset import limit previously fell back to the inverter's grid charge rate (e.g., 5 kW),
+  capping the entire house including load peaks and managed loads. The import limit is now
+  separate from the inverter's grid charge constraint. - See [Issue #390](https://github.com/ohAnd/EOS_connect/issues/390)
+
+- **FIX: Grid charge planning now respects inverter rate limits**
+  The optimizer now caps planned grid charging at the inverter's maximum AC charge rate,
+  matching what the control loop enforces. This fixes DC-coupled systems where charge windows
+  were planned too short. - See [Issue #390](https://github.com/ohAnd/EOS_connect/issues/390)
+
+- **FIX: Strømligning hourly forecast entries now parsed correctly**
+  Strømligning's forecast API provides hourly entries marked as "1h" resolution. These are
+  now read correctly instead of being treated as 15-minute entries, preventing incomplete
+  coverage warnings. - See [PR #392](https://github.com/ohAnd/EOS_connect/pull/392)
+
 **Version 0.3.43.410** published on 2026-11-22
 
 - **No functional changes**
