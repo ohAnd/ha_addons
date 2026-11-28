@@ -1,3 +1,10 @@
+**Version 0.3.43.414** published on 2026-11-22
+
+- **FIX: Inverter log verbosity now follows the global log level**
+  Inverter logs were previously pinned to INFO level. You can now control their verbosity
+  through the global log level setting, making it easier to diagnose inverter communication
+  issues. - See [Issue #398](https://github.com/ohAnd/EOS_connect/issues/398)
+
 **Version 0.3.43.413** published on 2026-11-22
 
 - **FIX: Supplementary power sources now use default URLs correctly**
