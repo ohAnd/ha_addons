@@ -1,3 +1,32 @@
+**Version 0.3.43.421** published on 2026-11-29
+
+- **NEW FEATURE: MQTT publishes stored energy price and PV share**
+  The battery overview shows both values, and they are now also published via MQTT so you can
+  use them in template sensors to calculate battery savings. - Fixes [#246](https://github.com/ohAnd/EOS_connect/issues/246)
+
+- **FIX: EVCC battery hold mode works with EVCC 0.320+**
+  EVCC 0.320.0 renamed the battery mode "hold" to "holddischarge" without backward
+  compatibility. EOS Connect now picks the correct name based on the EVCC version.
+  - Fixes [#405](https://github.com/ohAnd/EOS_connect/issues/405)
+
+- **NEW FEATURE: 15-minute and 1-hour view for chart and schedule**
+  At 15-minute slots the chart shows kWh per quarter-hour. You can now toggle between
+  15-minute and 1-hour views for both chart and schedule, with the preference remembered
+  in your browser. - Fixes [#374](https://github.com/ohAnd/EOS_connect/issues/374)
+
+- **FIX: Dashboard layout fits and lines up correctly**
+  The chart box now properly respects the window height, and the bottom row aligns with
+  the tile row columns. On mobile, the chart has its own height setting.
+
+- **FIX: Schedule now treats local_evopt like evopt**
+  Both EVopt solvers start their horizon at the time of the run. The schedule now labels
+  the first slot consistently for both local and remote EVopt.
+
+- **FIX: Strømligning forecast hours marked in grid prices**
+  Grid price data from Strømligning now correctly identifies forecast hours, so the chart
+  can display them with the appropriate hatching. Previously, forecast hours were treated
+  as real prices.
+
 **Version 0.3.43.416** published on 2026-11-29
 
 - **NEW FEATURE: Strømligning as feed-in price source**
