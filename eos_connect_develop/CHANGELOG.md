@@ -1,3 +1,11 @@
+**Version 0.3.43.424** published on 2026-11-29
+
+- **NEW FEATURE: MQTT publishes the optimization plan as time series**
+  The optimization plan is now published via MQTT as sensors with the whole series as an
+  attribute, enabling you to create charts in Home Assistant. Each series goes out as one
+  retained message in EVCC's MQTT forecast shape, only when a new plan arrives, and only
+  with the new opt-in flag enabled. - Fixes [#106](https://github.com/ohAnd/EOS_connect/issues/106)
+
 **Version 0.3.43.423** published on 2026-11-29
 
 - **NEW FEATURE: Helios Forecast can be read without a template**
