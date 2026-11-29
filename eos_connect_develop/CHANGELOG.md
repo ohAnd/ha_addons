@@ -1,3 +1,26 @@
+**Version 0.3.43.416** published on 2026-11-29
+
+- **NEW FEATURE: Strømligning as feed-in price source**
+  You can now use Strømligning as a feed-in price source. It reads per-slot sale prices from
+  Strømligning's API, with full support for production agreements. - See [PR #391](https://github.com/ohAnd/EOS_connect/pull/391)
+
+- **FIX: PV forecasts stay realistic during provider outages**
+  When a PV forecast provider failed, each installation fell back to a shared cache, causing
+  the forecast to multiply uncontrollably. Now each installation keeps its own last good
+  curve, so forecasts remain accurate even when providers are unreachable. - See [PR #397](https://github.com/ohAnd/EOS_connect/pull/397)
+
+- **FIX: Grid currency updates when you switch price sources**
+  Previously, the grid currency was only set at startup. Now it updates immediately when you
+  switch price sources in the configuration, so the dashboard symbol and currency checks
+  always match your active source.
+
+**Version 0.3.43.415** published on 2026-11-22
+
+- **FIX: Currency mismatch warning for feed-in and grid prices**
+  You now get a clear warning when your feed-in and grid prices use different currencies
+  (for example DKK feed-in vs EUR grid), preventing optimization errors from currency
+  conversion issues. Sources with user-set units are not affected.
+
 **Version 0.3.43.414** published on 2026-11-22
 
 - **FIX: Inverter log verbosity now follows the global log level**
