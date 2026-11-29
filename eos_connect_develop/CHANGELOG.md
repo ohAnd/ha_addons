@@ -1,3 +1,17 @@
+**Version 0.3.43.423** published on 2026-11-29
+
+- **NEW FEATURE: Helios Forecast can be read without a template**
+  Helios publishes its curve as datetime/watts, so you no longer need to rename fields
+  in a template sensor first. The timeseries source can read the entity directly.
+  - Note: turn PV auto-scaling off since Helios learns too
+  - Fixes [#377](https://github.com/ohAnd/EOS_connect/issues/377)
+
+- **FIX: PV charging only blocked where PV exports**
+  With PV charge control enabled, the system now only blocks PV charging where the plan
+  would export PV to the grid. Previously, it blocked charging wherever the plan did not
+  charge, which could send surplus PV to the grid instead of the battery.
+  - Fixes [#236](https://github.com/ohAnd/EOS_connect/issues/236)
+
 **Version 0.3.43.421** published on 2026-11-29
 
 - **NEW FEATURE: MQTT publishes stored energy price and PV share**
