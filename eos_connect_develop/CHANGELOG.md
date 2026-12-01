@@ -1,3 +1,9 @@
+**Version 0.3.43.430** published on 2026-12-01
+
+- **FIX: Add-on no longer crashes on startup**
+  A recent change broke the container startup with an import error. The add-on now starts
+  reliably again.
+
 **Version 0.3.43.429** published on 2026-12-01
 
 - **FIX: Configuration store closed safely under its lock**
