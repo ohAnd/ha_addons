@@ -1,3 +1,34 @@
+**Version 0.3.43.429** published on 2026-12-01
+
+- **FIX: Configuration store closed safely under its lock**
+  The web server handles requests on separate threads and does not wait for running
+  requests when stopping. The config store close() now takes the lock that queries hold,
+  preventing segmentation faults when SQLite reads data while the store is being closed.
+  - Fixes [#418](https://github.com/ohAnd/EOS_connect/issues/418)
+
+- **FIX: One consistent time grid per optimization run**
+  Request and answer for an optimization run now share the same time grid. Previously,
+  when a run finished on a slot boundary, the request and answer could fall in different
+  slots (even different days), causing arrays to shift one slot late and using yesterday's
+  data for today's planning.
+  - Fixes [#417](https://github.com/ohAnd/EOS_connect/issues/417)
+
+- **FIX: Run ending on full hour planned from that hour**
+  A quarter-aligned run ending on a full hour was previously requested with the hour
+  it started in, causing EOS to book remaining charge into the ending hour and plan
+  nothing for the new one. Grid charging would stop on the boundary until the next run.
+  - Fixes [#413](https://github.com/ohAnd/EOS_connect/issues/413)
+
+- **FIX: PV autoscaler keeps whole days in history**
+  PV autoscaler history now preserves complete days, preventing data loss at day
+  boundaries.
+  - Fixes [#415](https://github.com/ohAnd/EOS_connect/issues/415)
+
+- **NEW FEATURE: Dialog layer for short questions in web UI**
+  Restart confirmation and other short questions now appear as centered dialog cards
+  (bottom sheets on mobile) instead of full-screen overlays or native browser dialogs.
+  - Fixes [#416](https://github.com/ohAnd/EOS_connect/issues/416)
+
 **Version 0.3.43.424** published on 2026-11-29
 
 - **NEW FEATURE: MQTT publishes the optimization plan as time series**
