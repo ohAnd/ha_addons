@@ -1,3 +1,82 @@
+## **Version 0.3.43** published on 2026-12-03
+
+### Contributors
+
+Special thanks to the contributors who made this release possible:
+- **@rndfm** for Strømligning grid forecasting, resolution handling, and feed-in prices
+- **@emmertsimon** for stronger PV outage fallback behavior
+- **@paulelsner** for reliable supplementary data source URL defaults
+- **@fstumpf** for code reviews and improvements
+
+See the complete release merge in [PR #420](https://github.com/ohAnd/EOS_connect/pull/420).
+
+### NEW FEATURES & IMPROVEMENTS
+
+- **Strømligning feed-in prices and clearer forecast data**
+  Select `price.feed_in_source: stromligning`; optionally set `price.feed_in_token` for
+  a production agreement (`supplierId/productId`). Published quarter-hour prices and the
+  hourly forecast are placed in the correct slots. Forecast hours are marked correctly in
+  the chart, and a warning appears if feed-in and grid prices use different currencies.
+  See [PR #391](https://github.com/ohAnd/EOS_connect/pull/391) and
+  [PR #392](https://github.com/ohAnd/EOS_connect/pull/392).
+
+- **More energy data in MQTT** - Stored battery price and PV share are published; enable
+  `mqtt.publish_forecast_series` (default: OFF) to publish the complete optimization plan
+  as retained time series for Home Assistant charts and external automation. Fixes
+  [#106](https://github.com/ohAnd/EOS_connect/issues/106) and
+  [#246](https://github.com/ohAnd/EOS_connect/issues/246).
+
+- **Helios Forecast works without a template sensor** - Use the entity directly and turn PV
+  auto-scaling off because Helios already learns the forecast. Fixes
+  [#377](https://github.com/ohAnd/EOS_connect/issues/377).
+
+- **Flexible web views** - Switch chart and schedule between 15-minute and 1-hour views;
+  each view remembers its own selection. The dashboard now fits the screen more reliably
+  on phones, and restart or other short confirmations use a centered dialog or mobile
+  bottom sheet.
+
+### FIXES & RELIABILITY
+
+- **PV forecasts survive provider outages** and autoscaling retains complete days; each
+  installation keeps its own last valid curve instead of multiplying cached values.
+  Failed forecasts are carried forward safely, and PV autoscaling ignores implausible
+  outage data. See [PR #397](https://github.com/ohAnd/EOS_connect/pull/397).
+
+- **PV surplus charging is no longer blocked unnecessarily** - PV charge control now blocks
+  charging only where the plan exports to the grid, allowing surplus PV to charge the
+  battery where intended. Fixes [#236](https://github.com/ohAnd/EOS_connect/issues/236).
+
+- **Planning stays aligned at slot and day boundaries** - Optimization requests and results
+  use one consistent time grid, including runs ending on a full hour. Managed-load plans,
+  cached forecasts, charts, schedules, and MQTT series now remain on the correct day and
+  slot. Fixes [#413](https://github.com/ohAnd/EOS_connect/issues/413) and
+  [#417](https://github.com/ohAnd/EOS_connect/issues/417).
+
+- **Grid charging limits are applied correctly** - Planned battery charging respects the
+  inverter's maximum grid charge rate, while an unset house import limit no longer caps
+  the whole household at that inverter value. Fixes
+  [#390](https://github.com/ohAnd/EOS_connect/issues/390).
+
+- **EVCC battery hold control supports EVCC 0.320+** - EOS Connect selects the compatible
+  `hold` or `holddischarge` mode for avoid-discharge operation and retries with the other
+  name when needed. Fixes [#405](https://github.com/ohAnd/EOS_connect/issues/405).
+
+- **Supplementary data sources use their shown defaults** - Home Assistant, OpenHAB, and
+  EVCC supplementary connections continue to work when the displayed default URL has not
+  been explicitly saved. See [PR #394](https://github.com/ohAnd/EOS_connect/pull/394).
+
+- **Live configuration changes stay consistent** - Switching grid price sources updates
+  the dashboard currency immediately, and inverter messages now follow the global log
+  level for clearer troubleshooting. See
+  [#398](https://github.com/ohAnd/EOS_connect/issues/398).
+
+- **Startup and shutdown are safer** - A script-mode import that could prevent the
+  container from starting is fixed, and database storage is now closed under the same
+  lock used by active configuration requests. See [PR #418](https://github.com/ohAnd/EOS_connect/pull/418)
+  and [PR #419](https://github.com/ohAnd/EOS_connect/pull/419).
+
+---
+
 ## **Version 0.3.42** published on 2026-11-22
 
 ### Contributors
