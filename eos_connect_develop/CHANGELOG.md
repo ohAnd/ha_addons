@@ -1,4 +1,4 @@
-**Version 0.3.44.433** published on 2026-12-01
+**Version 0.3.44.434** published on 2026-12-01
 
 - **FIX: First optimization after a start no longer runs on empty data**
   The first run could start before the PV forecast or prices had arrived and was sent with
