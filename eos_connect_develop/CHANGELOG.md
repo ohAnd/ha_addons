@@ -1,3 +1,28 @@
+**Version 0.3.44.433** published on 2026-12-01
+
+- **FIX: First optimization after a start no longer runs on empty data**
+  The first run could start before the PV forecast or prices had arrived and was sent with
+  empty series — the optimizer rejected the run or planned a day without sun. Runs now wait
+  for the input data and retry every 15 seconds.
+  - The waiting is shown in the web UI like the startup panel: which inputs have arrived,
+    a countdown to the next check, then the first plan being calculated
+  - A failed optimization run no longer reaches the inverter; it keeps its previous mode
+  - Battery-only setups without a PV installation now plan with zero PV instead of failing
+  - The startup overlay shows the real version from the start
+  - Fixes [#412](https://github.com/ohAnd/EOS_connect/issues/412), see
+    [PR #421](https://github.com/ohAnd/EOS_connect/pull/421)
+
+- **NEW FEATURE: Victron: avoid discharge via ESS minimum SoC (EXPERIMENTAL)**
+  The previous hold method wrote a 0 W setpoint, which stops the MultiPlus inverting —
+  DC-coupled PV could then only charge the battery, never feed the house. A new opt-in
+  method keeps ESS running and holds the battery by raising its minimum SoC instead.
+  - Set `inverter.victron_avoid_discharge_method` to `min_soc` to use it (default
+    `external_control` keeps today's behaviour; restart required; Victron only)
+  - While a hold is active, the minimum SoC now follows a battery that is charging from
+    PV, so the hold no longer ends on its own
+  - Fixes [#344](https://github.com/ohAnd/EOS_connect/issues/344), see
+    [PR #378](https://github.com/ohAnd/EOS_connect/pull/378)
+
 **Version 0.3.43.430** published on 2026-12-01
 
 - **FIX: Add-on no longer crashes on startup**
