@@ -1,3 +1,33 @@
+**Version 0.3.44.436** published on 2026-12-06
+
+- **NEW FEATURE: Discharge the battery into the grid**
+  Until now the battery could only be charged from the grid or discharge to cover the
+  house. A new override mode asks the inverter to discharge at the planned power, so the
+  battery can feed the grid — for direct marketing or with a dynamic feed-in tariff.
+  - Supported out of the box: Fronius (minimum-discharge rule), Victron (negative AC
+    setpoint) and Home Assistant entities via a `discharge_to_grid` sequence; other
+    inverters simply allow normal discharge instead of a forced one
+  - Feed-in is only planned where the inverter can actually force it. Control it with
+    the new switches `eos.battery_discharge_to_grid` (default OFF) and
+    `eos.battery_charge_from_grid` (grid charging can be turned off, e.g. for the EEG
+    option); with the Akkudoktor EOS server the direct-marketing flag follows this
+    switch, so the EOS plan and the inverter agree
+  - Manual overrides are now validated properly — invalid modes were previously
+    accepted and applied
+  - Fixes [#249](https://github.com/ohAnd/EOS_connect/issues/249), see
+    [PR #422](https://github.com/ohAnd/EOS_connect/pull/422)
+
+- **NEW FEATURE: Time-variable grid fees (Section 14a EnWG, Module 3)**
+  Final-tariff price sources already contain the standard grid fee. Module 3 now swaps
+  that fee for a high- or low-tariff fee depending on the time window, applied per slot
+  on any price source.
+  - Enable `price.grid_fee_schedule_enabled`, then set the fees in ct
+    (`price.grid_fee_standard_ct`, `price.grid_fee_high_ct`, `price.grid_fee_low_ct`),
+    the VAT percentage and the four quarterly windows — changes apply without a restart
+  - A malformed window is refused with the problem described in words, not a regex
+  - Fixes [#51](https://github.com/ohAnd/EOS_connect/issues/51), see
+    [PR #423](https://github.com/ohAnd/EOS_connect/pull/423)
+
 **Version 0.3.44.434** published on 2026-12-01
 
 - **FIX: First optimization after a start no longer runs on empty data**
