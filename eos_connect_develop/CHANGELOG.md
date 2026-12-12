@@ -1,3 +1,34 @@
+**Version 0.3.44.439** published on 2026-12-12
+
+- **NEW FEATURE: Named load profiles for extra household demand**
+  Until now there was no way to tell the optimizer about a busier day — the load
+  forecast was the flat measured history, so extra demand from a home-office day or
+  guests went unplanned. Load profiles now carry that extra demand in two-hour blocks,
+  so the optimizer includes it and plans charging around exactly those hours.
+  - Up to 8 named profiles, each twelve 2-hour blocks with an extra average power of up
+    to 10,000 W per block; "Home office", "Guests evening" and "Visitors all day" are
+    preconfigured, and profiles are edited in the dashboard's Load Profile overlay
+  - Switch a profile on in the Current Controls menu, a Home Assistant select or over
+    MQTT — starting today or tomorrow, for 1 to 7 days; one profile per day, an
+    activation survives a restart and lapses on its own once the day is over
+  - The extra load is added to the household forecast only: managed loads are never
+    raised, and the chart shows the added energy in its own band
+  - See [PR #425](https://github.com/ohAnd/EOS_connect/pull/425)
+
+- **FIX: Aligned optimization run finishes before the slot boundary**
+  The quarter-aligned run was timed to finish exactly on the boundary, but varying
+  runtimes made it finish late — the previous plan's entry then applied and the
+  inverter was written twice on every boundary. Runs now finish 20 seconds early, so
+  the new plan is ready on the boundary.
+  - Fixes [#411](https://github.com/ohAnd/EOS_connect/issues/411), see
+    [PR #426](https://github.com/ohAnd/EOS_connect/pull/426)
+
+- **FIX: PV>Load override counts managed loads**
+  The dynamic PV override compared PV against the household base load only, ignoring
+  the demand already scheduled for managed loads. The comparison now includes them,
+  and the log line shows the managed share.
+  - See [PR #424](https://github.com/ohAnd/EOS_connect/pull/424)
+
 **Version 0.3.44.436** published on 2026-12-06
 
 - **NEW FEATURE: Discharge the battery into the grid**
