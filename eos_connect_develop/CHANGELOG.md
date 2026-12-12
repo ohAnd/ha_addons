@@ -1,3 +1,25 @@
+**Version 0.3.44.441** published on 2026-12-12
+
+- **FIX: Victron: a failed BatteryLife restore no longer stops battery control**
+  The GX device's BatteryLife state can move within its group on its own, so a state
+  saved before a force charge could read back as a different one afterwards. The
+  verified restore then raised an unexpected error and the control loop — the only
+  thread that commands the inverter — ended for good, while the optimizer kept
+  planning grid charges that nothing applied. The restore now accepts any state of
+  the group, and the control loop survives any error and keeps running.
+  - A lasting error (for example the GX being offline) is logged once with a reminder
+    every ten minutes, instead of a full traceback every second
+  - BatteryLife state 0 is now treated as disabled, as the register defines it
+  - Thanks for the contribution to @TheNavy - see
+    [PR #428](https://github.com/ohAnd/EOS_connect/pull/428)
+
+- **FIX: Optimization and data loops survive errors; EOS 0.4 plans work again**
+  EOS 0.4 answers a valid plan with an empty start solution, which EOS Connect read as
+  a crash — the optimization thread ended for good and nothing was planned until a
+  restart. The optimization and data loops now survive any error, like the control
+  loop already does, and a run counts as a plan when its control arrays are present.
+  - Fixes [#430](https://github.com/ohAnd/EOS_connect/issues/430)
+
 **Version 0.3.44.439** published on 2026-12-12
 
 - **NEW FEATURE: Named load profiles for extra household demand**
