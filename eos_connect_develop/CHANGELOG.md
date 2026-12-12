@@ -13,21 +13,23 @@
     activation survives a restart and lapses on its own once the day is over
   - The extra load is added to the household forecast only: managed loads are never
     raised, and the chart shows the added energy in its own band
-  - See [PR #425](https://github.com/ohAnd/EOS_connect/pull/425)
+  - Thanks for the contribution to @TheNavy - see
+    [PR #425](https://github.com/ohAnd/EOS_connect/pull/425)
 
 - **FIX: Aligned optimization run finishes before the slot boundary**
   The quarter-aligned run was timed to finish exactly on the boundary, but varying
   runtimes made it finish late — the previous plan's entry then applied and the
   inverter was written twice on every boundary. Runs now finish 20 seconds early, so
   the new plan is ready on the boundary.
-  - Fixes [#411](https://github.com/ohAnd/EOS_connect/issues/411), see
-    [PR #426](https://github.com/ohAnd/EOS_connect/pull/426)
+  - Fixes [#411](https://github.com/ohAnd/EOS_connect/issues/411) - thanks
+    @fstumpf, see [PR #426](https://github.com/ohAnd/EOS_connect/pull/426)
 
 - **FIX: PV>Load override counts managed loads**
   The dynamic PV override compared PV against the household base load only, ignoring
   the demand already scheduled for managed loads. The comparison now includes them,
   and the log line shows the managed share.
-  - See [PR #424](https://github.com/ohAnd/EOS_connect/pull/424)
+  - Thanks for the contribution to @paulelsner - see
+    [PR #424](https://github.com/ohAnd/EOS_connect/pull/424)
 
 **Version 0.3.44.436** published on 2026-12-06
 

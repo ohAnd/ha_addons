@@ -88,6 +88,42 @@ The changelog is read by add-on users, not by developers of EOS_connect.
   **leave it out of the CHANGELOG entirely** — it is still listed in the commit-message
   summary and in the audit list shown for approval.
 
+##### CONTRIBUTOR ATTRIBUTION (MANDATORY)
+
+Every PR in the wrapped range that was NOT authored by `ohAnd` gets a visible
+"Thanks" credit on its CHANGELOG bullet. This was missed for PRs #424, #425 and #426
+in 0.3.44.439 — do not let it happen again. Merge commits hide the real author, so
+commit titles alone are NOT enough; check authorship explicitly:
+
+```bash
+# 1. Commit authors in the range (merge commits show the maintainer — not sufficient)
+cd eos_connect_develop/src
+git log <LAST_WRAPPER_SUBMODULE_SHA>..<NEW_SUBMODULE_SHA> --format='%h %an <%ae> %s'
+
+# 2. Human co-authors from commit trailers (skip bots/AI such as Copilot, Claude, ...)
+git log <LAST_WRAPPER_SUBMODULE_SHA>..<NEW_SUBMODULE_SHA> --format='%b' \
+  | grep -iE '^co-authored-by:' | sort -u
+
+# 3. PR authors — the reliable source (repo owner = ohAnd; skip anything with no owner)
+for pr in <PR_NUMBERS>; do
+  curl -s "https://api.github.com/repos/ohAnd/EOS_connect/pulls/$pr" \
+    | python3 -c "import sys,json;p=json.load(sys.stdin);print(p['number'],p['user']['login'])"
+done
+```
+
+Attribution rules:
+
+- A PR authored by anyone other than `ohAnd` → add a sub-bullet or suffix on its
+  bullet: `Thanks for the contribution to @<login> - see [PR #N](…)` (existing
+  history uses both this phrasing and `Reported by @<login>`; either is fine).
+- A human `Co-Authored-By:` trailer on a commit inside a maintainer-authored PR →
+  credit that person too.
+- AI co-author trailers (Copilot, Claude, etc.) are never changelog credits.
+- Report the full contributor list in the audit block shown for `approve eos commit`.
+- Credit belongs to the person, not the fork branch: a PR from `ohAnd/fix/…` that
+  was pushed by a contributor still credits the contributor — check the PR author,
+  not the branch prefix.
+
 #### Step 5: Stage Changes & Show Proposed Commit
 
 - Stage: `config.yaml`, `CHANGELOG.md`, `src` submodule
@@ -402,6 +438,7 @@ this and not the add-on -- re-run the failed job instead of changing anything.
 ### Audit and reporting
 
 - The agent must include the extracted version number and the list of non-[AUTO] commit messages used to populate `CHANGELOG.md` in the confirmation request.
+- The agent must also report the contributor attribution check result in the confirmation request: the PR numbers in the wrapped range with their authors, and which of them received a "Thanks" credit (see CONTRIBUTOR ATTRIBUTION under DEVELOP Step 4).
 
 ## Important: Enforcement recommendation
 
