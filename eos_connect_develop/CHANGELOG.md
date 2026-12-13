@@ -1,3 +1,21 @@
+**Version 0.3.44.444** published on 2026-12-13
+
+- **FIX: Battery overview no longer stays empty after a wrong sensor direction**
+  The direction of the battery and grid sensors (what counts as charging) was
+  determined once from the available history and then kept. If that first look
+  covered too little time — for example right after a Home Assistant restart — a
+  one-way battery sensor could be read with the wrong sign, and the battery
+  overview stayed empty until EOS Connect was restarted. The direction is now
+  re-checked on every analysis and only from periods all sensors cover, so it
+  corrects itself without a restart.
+  - See [PR #434](https://github.com/ohAnd/EOS_connect/pull/434)
+
+- **FIX: Alerts overlay stays usable on a phone**
+  A long unbroken word in an alert message (a sensor name, a URL) pushed the
+  overlay's columns past the edge of a phone screen. Messages are now broken
+  cleanly, and the alert tags no longer show as [Unknown].
+  - See [PR #435](https://github.com/ohAnd/EOS_connect/pull/435)
+
 **Version 0.3.44.442** published on 2026-12-13
 
 - **FIX: PV forecast via EVCC stays compatible with the next EVCC release**

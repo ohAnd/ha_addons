@@ -64,6 +64,26 @@ When the user says any of the following, **IMMEDIATELY** execute the full workfl
   - Mark experimental features clearly ("EXPERIMENTAL", "Status: experimental")
   - Skip [AUTO] commits
 
+##### DELIVERED VERSIONS ARE NEVER FOLDED TOGETHER (MANDATORY)
+
+- The wrap baseline is ALWAYS determined from the wrapper's own git history
+  (`git log -- eos_connect_develop/src` in the wrapper repo), never from memory,
+  a session summary, or "staged but maybe uncommitted" assumptions. A version
+  that has a wrapper commit is DELIVERED, whether or not it was committed in this
+  session.
+- Each delivered wrapper version keeps its OWN changelog entry, forever. When new
+  upstream content arrives after a delivered version, the new entry contains only
+  the commits since that version's submodule pin.
+- Folding is allowed ONLY for versions that were never committed to the wrapper:
+  if upstream adds `[AUTO]` bumps (or even non-[AUTO] commits) while a prepared
+  version is still uncommitted, that entry may be re-titled to the new version
+  and extended. Precedent: the 0.3.44.434 cycle.
+- Before writing the changelog, verify with `git log --oneline -3` that the top
+  entry in CHANGELOG.md still matches the wrapper's last commit. If a prepared
+  entry was already committed and is now missing from the working tree, restore
+  it VERBATIM from `git show <commit>:eos_connect_develop/CHANGELOG.md` instead
+  of rewriting it.
+
 ##### LENGTH & PERSPECTIVE (MANDATORY)
 
 The changelog is read by add-on users, not by developers of EOS_connect.
