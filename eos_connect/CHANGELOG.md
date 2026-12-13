@@ -1,3 +1,111 @@
+## **Version 0.3.44** published on 2026-12-13
+
+### Contributors
+
+Special thanks to the contributors who made this release possible:
+- **@TheNavy** for named load profiles and the Victron BatteryLife control-loop fix
+- **@fstumpf** for the aligned optimization run boundary fix and the input-readiness report
+- **@paulelsner** for counting managed loads in the PV>Load override
+- **@Awienert** for the Victron reviews
+
+See the complete release merge in [PR #436](https://github.com/ohAnd/EOS_connect/pull/436).
+
+### NEW FEATURES & IMPROVEMENTS
+
+- **Discharge the battery into the grid** - A new override mode asks the inverter to
+  discharge at the planned power, so the battery can feed the grid — for direct marketing
+  or with a dynamic feed-in tariff (thanks to @stefan-juergens for the request).
+  Supported out of the box: Fronius (minimum-discharge rule), Victron (negative AC
+  setpoint) and Home Assistant entities via a `discharge_to_grid` sequence; other
+  inverters allow normal discharge. Control it with the new switches
+  `eos.battery_discharge_to_grid` (default OFF) and `eos.battery_charge_from_grid`.
+  Manual overrides are now validated properly. Fixes
+  [#249](https://github.com/ohAnd/EOS_connect/issues/249), see
+  [PR #422](https://github.com/ohAnd/EOS_connect/pull/422).
+  - ACTION REQUIRED (behaviour change): with the built-in optimizer or an external EVopt
+    server, battery feed-in was previously always allowed in the plan; it now follows
+    `eos.battery_discharge_to_grid`, which is off by default. If you plan with a dynamic
+    feed-in tariff, switch it on
+  - With the Akkudoktor EOS server, the direct-marketing flag is now set on every run
+    from this switch, so a value set in EOSdash is overwritten
+
+- **Time-variable grid fees (Section 14a EnWG, Module 3)** - Enable
+  `price.grid_fee_schedule_enabled`, then set the fees in ct
+  (`price.grid_fee_standard_ct`, `price.grid_fee_high_ct`, `price.grid_fee_low_ct`), the
+  VAT percentage and the four quarterly windows; the high or low fee replaces the
+  standard fee per slot, on any price source. Changes apply without a restart. A
+  malformed window is refused with the problem described in words. Fixes
+  [#51](https://github.com/ohAnd/EOS_connect/issues/51), see
+  [PR #423](https://github.com/ohAnd/EOS_connect/pull/423).
+
+- **Named load profiles for extra household demand** - Tell the optimizer about a busier
+  day: up to 8 named profiles ("Home office", "Guests evening" and "Visitors all day" are
+  preconfigured), each twelve 2-hour blocks with extra average power of up to 10,000 W.
+  Edited in the dashboard's Load Profile overlay, switched on in the Current Controls
+  menu, a Home Assistant select or over MQTT — for 1 to 7 days; an activation survives a
+  restart and lapses on its own once the day is over. Thanks to @TheNavy - see
+  [PR #425](https://github.com/ohAnd/EOS_connect/pull/425).
+
+- **EXPERIMENTAL: Victron: avoid discharge via ESS minimum SoC** - The previous hold
+  method wrote a 0 W setpoint, which stops the MultiPlus inverting — DC-coupled PV could
+  then only charge the battery, never feed the house. Set
+  `inverter.victron_avoid_discharge_method` to `min_soc` to use it (default
+  `external_control` keeps today's behaviour; restart required; Victron only). If you
+  enable it, monitor how holds behave on your GX while a battery is charging from PV.
+  Fixes [#344](https://github.com/ohAnd/EOS_connect/issues/344), see
+  [PR #378](https://github.com/ohAnd/EOS_connect/pull/378).
+
+### FIXES & RELIABILITY
+
+- **First optimization after a start no longer runs on empty data** - The first run could
+  start before the PV forecast or prices had arrived and was rejected or planned a day
+  without sun. Runs now wait for the input data, show the wait in the web UI, and retry
+  every 15 seconds. A failed run no longer reaches the inverter; battery-only setups plan
+  with zero PV instead of failing. Fixes
+  [#412](https://github.com/ohAnd/EOS_connect/issues/412), see
+  [PR #421](https://github.com/ohAnd/EOS_connect/pull/421).
+
+- **Aligned optimization run finishes before the slot boundary** - The quarter-aligned
+  run could finish late, so the previous plan applied again and the inverter was written
+  twice on every boundary. Runs now finish 20 seconds early. Fixes
+  [#411](https://github.com/ohAnd/EOS_connect/issues/411) - thanks @fstumpf, see
+  [PR #426](https://github.com/ohAnd/EOS_connect/pull/426).
+
+- **PV>Load override counts managed loads** - The dynamic PV override compared PV against
+  the household base load only, ignoring demand already scheduled for managed loads.
+  Thanks to @paulelsner - see [PR #424](https://github.com/ohAnd/EOS_connect/pull/424).
+
+- **Victron: a failed BatteryLife restore no longer stops battery control** - The control
+  loop — the only thread that commands the inverter — ended for good when a BatteryLife
+  state could not be restored, while the optimizer kept planning grid charges that
+  nothing applied. The loop now survives any error and keeps running; a lasting error is
+  logged once with a reminder every ten minutes. BatteryLife state 0 counts as disabled.
+  Thanks to @TheNavy - see [PR #428](https://github.com/ohAnd/EOS_connect/pull/428).
+
+- **Optimization and data loops survive errors; EOS 0.4 plans work again** - EOS 0.4
+  answers a valid plan with an empty start solution, which EOS Connect read as a crash —
+  nothing was planned until a restart (reported by @seltersonal). The loops now survive
+  any error, like the control loop already does. Fixes
+  [#429](https://github.com/ohAnd/EOS_connect/issues/429) and
+  [#430](https://github.com/ohAnd/EOS_connect/issues/430).
+
+- **PV forecast via EVCC stays compatible with the next EVCC release** - An upcoming EVCC
+  version reorganises how the solar forecast is published. Both the current and the new
+  layout are now read, whichever EVCC version answers. See
+  [PR #433](https://github.com/ohAnd/EOS_connect/pull/433).
+
+- **Battery overview no longer stays empty after a wrong sensor direction** - The
+  direction of the battery and grid sensors was determined once and then kept; a first
+  look at too little history (for example right after a Home Assistant restart) could
+  read a one-way battery sensor with the wrong sign, leaving the battery overview empty
+  until a restart. The direction is now re-checked on every analysis. See
+  [PR #434](https://github.com/ohAnd/EOS_connect/pull/434).
+
+- **Alerts overlay stays usable on a phone** - A long unbroken word in an alert message
+  (a sensor name, a URL) pushed the overlay's columns past the edge of a phone screen.
+  Messages are now broken cleanly, and the alert tags no longer show as [Unknown]. See
+  [PR #435](https://github.com/ohAnd/EOS_connect/pull/435).
+
 ## **Version 0.3.43** published on 2026-12-03
 
 ### Contributors
