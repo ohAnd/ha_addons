@@ -1,3 +1,13 @@
+**Version 0.3.44.442** published on 2026-12-13
+
+- **FIX: PV forecast via EVCC stays compatible with the next EVCC release**
+  An upcoming EVCC version reorganises how the solar forecast is published — the
+  series moves to a new place and the scale factor along with it. EOS Connect read
+  only the current layout, so after such an EVCC update the forecast would have
+  failed silently and been quietly replaced by cached data and finally the default
+  PV curve. Both layouts are now read, whichever EVCC version answers.
+  - See [PR #433](https://github.com/ohAnd/EOS_connect/pull/433)
+
 **Version 0.3.44.441** published on 2026-12-12
 
 - **FIX: Victron: a failed BatteryLife restore no longer stops battery control**
